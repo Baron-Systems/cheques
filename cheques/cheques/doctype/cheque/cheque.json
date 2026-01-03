@@ -1,0 +1,289 @@
+{
+ "actions": [],
+ "allow_copy": 0,
+ "allow_import": 0,
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2025-12-25 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "cheque_no",
+  "cheque_type",
+  "cheque_origin",
+  "status",
+  "posting_date",
+  "due_date",
+  "amount",
+  "bank_account",
+  "bank_name",
+  "drawer_name",
+  "cheque_image",
+  "party_section",
+  "customer",
+  "supplier",
+  "endorsed_to_supplier",
+  "original_customer",
+  "dates_section",
+  "deposited_on",
+  "cleared_on",
+  "returned_on",
+  "collection_section",
+  "collected_amount",
+  "remaining_amount",
+  "endorsement_section",
+  "endorsement_supplier_paid_amount",
+  "endorsement_supplier_remaining_amount",
+  "references_section",
+  "source_entry",
+  "last_operation",
+  "last_journal_entry",
+  "log_section",
+  "action_log"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cheque_no",
+   "fieldtype": "Data",
+   "label": "Cheque No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cheque_type",
+   "fieldtype": "Select",
+   "label": "Cheque Type",
+   "options": "Incoming\nOutgoing",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cheque_origin",
+   "fieldtype": "Select",
+   "label": "Cheque Origin",
+   "options": "Received\nIssued\nEndorsed",
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nIn Safe\nUnder Collection\nCleared\nReturned\nInstallment Active\nReplaced\nSettled by Asset\nCancelled\nEndorsed\nEndorsed Returned\nEndorsed Settled\nIssued\nDue\nPaid",
+   "reqd": 1
+  },
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Due Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "label": "Bank Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "bank_name",
+   "fieldtype": "Data",
+   "label": "Bank Name"
+  },
+  {
+   "fieldname": "drawer_name",
+   "fieldtype": "Data",
+   "label": "Drawer Name"
+  },
+  {
+   "fieldname": "cheque_image",
+   "fieldtype": "Attach",
+   "label": "Cheque Image"
+  },
+  {
+   "fieldname": "party_section",
+   "fieldtype": "Section Break",
+   "label": "Party"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "endorsed_to_supplier",
+   "fieldtype": "Link",
+   "label": "Endorsed To Supplier",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "original_customer",
+   "fieldtype": "Link",
+   "label": "Original Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "dates_section",
+   "fieldtype": "Section Break",
+   "label": "Dates"
+  },
+  {
+   "fieldname": "deposited_on",
+   "fieldtype": "Date",
+   "label": "Deposited On"
+  },
+  {
+   "fieldname": "cleared_on",
+   "fieldtype": "Date",
+   "label": "Cleared On"
+  },
+  {
+   "fieldname": "returned_on",
+   "fieldtype": "Date",
+   "label": "Returned On"
+  },
+  {
+   "fieldname": "collection_section",
+   "fieldtype": "Section Break",
+   "label": "Collection"
+  },
+  {
+   "default": "0",
+   "fieldname": "collected_amount",
+   "fieldtype": "Currency",
+   "label": "Collected Amount"
+  },
+  {
+   "fieldname": "remaining_amount",
+   "fieldtype": "Currency",
+   "label": "Remaining Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "endorsement_section",
+   "fieldtype": "Section Break",
+   "label": "Endorsement Settlement"
+  },
+  {
+   "default": "0",
+   "fieldname": "endorsement_supplier_paid_amount",
+   "fieldtype": "Currency",
+   "label": "Supplier Paid Amount (after Endorsed Return)"
+  },
+  {
+   "fieldname": "endorsement_supplier_remaining_amount",
+   "fieldtype": "Currency",
+   "label": "Supplier Remaining Amount (after Endorsed Return)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "references_section",
+   "fieldtype": "Section Break",
+   "label": "References"
+  },
+  {
+   "fieldname": "source_entry",
+   "fieldtype": "Link",
+   "label": "Source Entry",
+   "options": "Cheque Entry"
+  },
+  {
+   "fieldname": "last_operation",
+   "fieldtype": "Link",
+   "label": "Last Operation",
+   "options": "Cheque Operations"
+  },
+  {
+   "fieldname": "last_journal_entry",
+   "fieldtype": "Link",
+   "label": "Last Journal Entry",
+   "options": "Journal Entry"
+  },
+  {
+   "fieldname": "log_section",
+   "fieldtype": "Section Break",
+   "label": "Action Log"
+  },
+  {
+   "fieldname": "action_log",
+   "fieldtype": "Table",
+   "label": "Action Log",
+   "options": "Cheque Action Log"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 0,
+ "links": [],
+ "modified": "2025-12-25 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cheques",
+ "name": "Cheque",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "read_only": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
+
+

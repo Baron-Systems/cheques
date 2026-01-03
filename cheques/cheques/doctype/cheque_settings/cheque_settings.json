@@ -1,0 +1,171 @@
+{
+ "actions": [],
+ "allow_copy": 0,
+ "allow_import": 0,
+ "allow_rename": 0,
+ "autoname": "field:company",
+ "creation": "2025-12-25 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "accounts_section",
+  "incoming_safe_account",
+  "under_collection_account",
+  "outgoing_pdc_account",
+  "default_cash_account",
+  "default_bank_account",
+  "rules_section",
+  "allow_duplicate_cheque_no",
+  "cheque_image_required",
+  "notify_section",
+  "notify_mode",
+  "notify_users",
+  "notify_roles"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "accounts_section",
+   "fieldtype": "Section Break",
+   "label": "Accounts"
+  },
+  {
+   "fieldname": "incoming_safe_account",
+   "fieldtype": "Link",
+   "label": "Incoming Cheques In Safe Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "under_collection_account",
+   "fieldtype": "Link",
+   "label": "Incoming Cheques Under Collection Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "outgoing_pdc_account",
+   "fieldtype": "Link",
+   "label": "Outgoing Cheques Payable (PDC) Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "default_cash_account",
+   "fieldtype": "Link",
+   "label": "Default Cash Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "default_bank_account",
+   "fieldtype": "Link",
+   "label": "Default Bank Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rules_section",
+   "fieldtype": "Section Break",
+   "label": "Rules"
+  },
+  {
+   "default": "0",
+   "fieldname": "allow_duplicate_cheque_no",
+   "fieldtype": "Check",
+   "label": "Allow Duplicate Cheque No"
+  },
+  {
+   "default": "0",
+   "fieldname": "cheque_image_required",
+   "fieldtype": "Check",
+   "label": "Cheque Image Required"
+  },
+  {
+   "fieldname": "notify_section",
+   "fieldtype": "Section Break",
+   "label": "Notifications"
+  },
+  {
+   "fieldname": "notify_mode",
+   "fieldtype": "Select",
+   "label": "Notify Mode",
+   "options": "Users\nRoles",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.notify_mode==\"Users\"",
+   "fieldname": "notify_users",
+   "fieldtype": "Table",
+   "label": "Notify Users",
+   "options": "Cheque Settings User"
+  },
+  {
+   "depends_on": "eval:doc.notify_mode==\"Roles\"",
+   "fieldname": "notify_roles",
+   "fieldtype": "Table",
+   "label": "Notify Roles",
+   "options": "Cheque Settings Role"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 0,
+ "links": [],
+ "modified": "2025-12-25 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cheques",
+ "name": "Cheque Settings",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
+
+

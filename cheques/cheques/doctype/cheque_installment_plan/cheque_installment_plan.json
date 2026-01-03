@@ -1,0 +1,184 @@
+{
+ "actions": [],
+ "allow_copy": 0,
+ "allow_import": 0,
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2025-12-25 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "plan_for",
+  "party_customer",
+  "party_supplier",
+  "related_cheque",
+  "total_amount",
+  "remaining_amount",
+  "plan_status",
+  "plan_type",
+  "frequency_unit",
+  "frequency_value",
+  "installment_count",
+  "start_date",
+  "schedule"
+ ],
+ "fields": [
+  {
+   "default": "CHQ-PLAN-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "CHQ-PLAN-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "plan_for",
+   "fieldtype": "Select",
+   "label": "Plan For",
+   "options": "Customer\nSupplier",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.plan_for==\"Customer\"",
+   "fieldname": "party_customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "depends_on": "eval:doc.plan_for==\"Supplier\"",
+   "fieldname": "party_supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "related_cheque",
+   "fieldtype": "Link",
+   "label": "Related Cheque",
+   "options": "Cheque",
+   "reqd": 1
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "label": "Total Amount",
+   "reqd": 1
+  },
+  {
+   "fieldname": "remaining_amount",
+   "fieldtype": "Currency",
+   "label": "Remaining Amount",
+   "reqd": 1
+  },
+  {
+   "default": "Active",
+   "fieldname": "plan_status",
+   "fieldtype": "Select",
+   "label": "Plan Status",
+   "options": "Active\nCompleted",
+   "reqd": 1
+  },
+  {
+   "default": "Manual",
+   "fieldname": "plan_type",
+   "fieldtype": "Select",
+   "label": "Plan Type",
+   "options": "Auto\nManual",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.plan_type==\"Auto\"",
+   "fieldname": "frequency_unit",
+   "fieldtype": "Select",
+   "label": "Frequency Unit",
+   "options": "Days\nWeeks\nMonths"
+  },
+  {
+   "depends_on": "eval:doc.plan_type==\"Auto\"",
+   "fieldname": "frequency_value",
+   "fieldtype": "Int",
+   "label": "Frequency Value"
+  },
+  {
+   "depends_on": "eval:doc.plan_type==\"Auto\"",
+   "fieldname": "installment_count",
+   "fieldtype": "Int",
+   "label": "Installment Count"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date"
+  },
+  {
+   "fieldname": "schedule",
+   "fieldtype": "Table",
+   "label": "Schedule",
+   "options": "Cheque Installment Schedule"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-12-25 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cheques",
+ "name": "Cheque Installment Plan",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 0,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
+
+

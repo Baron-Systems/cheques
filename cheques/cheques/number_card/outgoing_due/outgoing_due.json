@@ -1,0 +1,23 @@
+{
+ "creation": "2025-12-25 00:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "document_type": "Cheque",
+ "dynamic_filters_json": "[[\"Cheque\",\"company\",\"=\",\"frappe.defaults.get_user_default(\\\"Company\\\")\"],[\"Cheque\",\"due_date\",\"<=\",\"frappe.datetime.get_today()\"]]",
+ "filters_json": "[[\"Cheque\",\"cheque_type\",\"=\",\"Outgoing\",false],[\"Cheque\",\"status\",\"in\",[\"Issued\",\"Due\"],false]]",
+ "function": "Count",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "Outgoing Due",
+ "modified": "2025-12-25 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cheques",
+ "name": "Outgoing Due",
+ "owner": "Administrator",
+ "show_percentage_stats": 0,
+ "stats_time_interval": "Daily",
+ "type": "Document Type"
+}
+
+

@@ -1,0 +1,21 @@
+{
+ "add_total_row": 1,
+ "columns": [],
+ "creation": "2025-12-25 00:00:00.000000",
+ "disable_prepared_report": 1,
+ "docstatus": 0,
+ "doctype": "Report",
+ "is_standard": "Yes",
+ "letter_head": "No Letterhead",
+ "modified": "2025-12-25 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cheques",
+ "name": "Cheque Reports",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Cheque",
+ "report_name": "Cheque Reports",
+ "report_type": "Script Report"
+}
+
+

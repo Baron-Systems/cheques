@@ -1,0 +1,208 @@
+{
+ "actions": [],
+ "allow_copy": 0,
+ "allow_import": 0,
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2025-12-25 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "posting_date",
+  "entry_type",
+  "remarks",
+  "receive_section",
+  "customer",
+  "sales_invoice",
+  "invoice_allocations",
+  "cheque_lines",
+  "issue_section",
+  "supplier",
+  "purchase_invoice",
+  "issue_cheque_lines",
+  "endorse_section",
+  "endorse_supplier",
+  "endorse_pick_list",
+  "endorsement_total_amount"
+ ],
+ "fields": [
+  {
+   "default": "CHQ-ENT-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "CHQ-ENT-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "entry_type",
+   "fieldtype": "Select",
+   "label": "Entry Type",
+   "options": "Receive Incoming Cheque\nIssue Outgoing Cheque\nEndorse Existing Incoming Cheques",
+   "reqd": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "depends_on": "eval:doc.entry_type==\"Receive Incoming Cheque\"",
+   "fieldname": "receive_section",
+   "fieldtype": "Section Break",
+   "label": "Receive Incoming Cheques"
+  },
+  {
+   "depends_on": "eval:doc.entry_type==\"Receive Incoming Cheque\"",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "depends_on": "eval:doc.entry_type==\"Receive Incoming Cheque\"",
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "options": "Sales Invoice"
+  },
+  {
+   "depends_on": "eval:doc.entry_type==\"Receive Incoming Cheque\"",
+   "fieldname": "invoice_allocations",
+   "fieldtype": "Table",
+   "label": "Invoice Allocations",
+   "options": "Cheque Entry Invoice Allocation"
+  },
+  {
+   "depends_on": "eval:doc.entry_type==\"Receive Incoming Cheque\"",
+   "fieldname": "cheque_lines",
+   "fieldtype": "Table",
+   "label": "Cheque Lines",
+   "options": "Cheque Entry Line"
+  },
+  {
+   "depends_on": "eval:doc.entry_type==\"Issue Outgoing Cheque\"",
+   "fieldname": "issue_section",
+   "fieldtype": "Section Break",
+   "label": "Issue Outgoing Cheques"
+  },
+  {
+   "depends_on": "eval:doc.entry_type==\"Issue Outgoing Cheque\"",
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier"
+  },
+  {
+   "depends_on": "eval:doc.entry_type==\"Issue Outgoing Cheque\"",
+   "fieldname": "purchase_invoice",
+   "fieldtype": "Link",
+   "label": "Purchase Invoice",
+   "options": "Purchase Invoice"
+  },
+  {
+   "depends_on": "eval:doc.entry_type==\"Issue Outgoing Cheque\"",
+   "fieldname": "issue_cheque_lines",
+   "fieldtype": "Table",
+   "label": "Cheque Lines",
+   "options": "Cheque Entry Line"
+  },
+  {
+   "depends_on": "eval:doc.entry_type==\"Endorse Existing Incoming Cheques\"",
+   "fieldname": "endorse_section",
+   "fieldtype": "Section Break",
+   "label": "Endorse Existing Incoming Cheques"
+  },
+  {
+   "depends_on": "eval:doc.entry_type==\"Endorse Existing Incoming Cheques\"",
+   "fieldname": "endorse_supplier",
+   "fieldtype": "Link",
+   "label": "Endorse To Supplier",
+   "options": "Supplier"
+  },
+  {
+   "depends_on": "eval:doc.entry_type==\"Endorse Existing Incoming Cheques\"",
+   "fieldname": "endorse_pick_list",
+   "fieldtype": "Table",
+   "label": "Cheques to Endorse",
+   "options": "Cheque Endorse Pick"
+  },
+  {
+   "depends_on": "eval:doc.entry_type==\"Endorse Existing Incoming Cheques\"",
+   "fieldname": "endorsement_total_amount",
+   "fieldtype": "Currency",
+   "label": "Endorsement Total Amount",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-12-25 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cheques",
+ "name": "Cheque Entry",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 0,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
+
+

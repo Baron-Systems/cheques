@@ -1,0 +1,23 @@
+{
+ "creation": "2025-12-25 00:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "document_type": "Cheque",
+ "dynamic_filters_json": "[[\"Cheque\",\"company\",\"=\",\"frappe.defaults.get_user_default(\\\"Company\\\")\"]]",
+ "filters_json": "[[\"Cheque\",\"cheque_type\",\"=\",\"Incoming\",false],[\"Cheque\",\"status\",\"in\",[\"In Safe\",\"Under Collection\"],false],[\"Cheque\",\"due_date\",\"Timespan\",\"today\",false]]",
+ "function": "Count",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "Incoming Due Today",
+ "modified": "2025-12-25 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cheques",
+ "name": "Incoming Due Today",
+ "owner": "Administrator",
+ "show_percentage_stats": 0,
+ "stats_time_interval": "Daily",
+ "type": "Document Type"
+}
+
+

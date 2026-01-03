@@ -1,0 +1,168 @@
+{
+ "actions": [],
+ "allow_copy": 0,
+ "allow_import": 0,
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2025-12-25 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "posting_date",
+  "cheque",
+  "operation_type",
+  "clear_to",
+  "operation_amount",
+  "bank_account",
+  "cash_account",
+  "asset_account",
+  "reason",
+  "created_journal_entry",
+  "created_installment_plan"
+ ],
+ "fields": [
+  {
+   "default": "CHQ-OPR-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "CHQ-OPR-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cheque",
+   "fieldtype": "Link",
+   "label": "Cheque",
+   "options": "Cheque",
+   "reqd": 1
+  },
+  {
+   "fieldname": "operation_type",
+   "fieldtype": "Select",
+   "label": "Operation Type",
+   "options": "\nDeposit to Bank\nClear via Bank\nClear Direct\nMark Returned\nCollect from Customer\nSettle by Asset\nCreate Installment Plan\nCancel\nMark Replaced\nPay Outgoing\nOutgoing Returned\nSettle Supplier After Return\nMark Endorsed Settled\nMark Endorsed Returned\nSettle Supplier After Endorsed Return\nConvert to Customer Debt",
+   "reqd": 1
+  },
+  {
+   "fieldname": "clear_to",
+   "fieldtype": "Select",
+   "label": "Cash / Bank",
+   "options": "\nCash\nBank",
+   "depends_on": "eval:in_list([\"Clear Direct\",\"Collect from Customer\",\"Pay Outgoing\",\"Settle Supplier After Return\",\"Settle Supplier After Endorsed Return\"], doc.operation_type)"
+  },
+  {
+   "fieldname": "operation_amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "depends_on": "eval:in_list([\"Collect from Customer\",\"Settle Supplier After Return\",\"Settle Supplier After Endorsed Return\"], doc.operation_type)"
+  },
+  {
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "label": "Bank Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "cash_account",
+   "fieldtype": "Link",
+   "label": "Cash Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "asset_account",
+   "fieldtype": "Link",
+   "label": "Asset Account",
+   "options": "Account",
+   "depends_on": "eval:doc.operation_type==\"Settle by Asset\""
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Reason"
+  },
+  {
+   "fieldname": "created_journal_entry",
+   "fieldtype": "Link",
+   "label": "Created Journal Entry",
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "created_installment_plan",
+   "fieldtype": "Link",
+   "label": "Created Installment Plan",
+   "options": "Cheque Installment Plan",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-12-25 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cheques",
+ "name": "Cheque Operations",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 0,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
+
+

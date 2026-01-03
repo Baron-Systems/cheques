@@ -8,7 +8,7 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+requires_app = ["erpnext"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -148,13 +148,13 @@ app_license = "mit"
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
+scheduler_events = {
 # 	"all": [
 # 		"cheques.tasks.all"
 # 	],
-# 	"daily": [
-# 		"cheques.tasks.daily"
-# 	],
+	"daily": [
+		"cheques.cheques.cheque_management.scheduler.daily_cheque_scheduler",
+	],
 # 	"hourly": [
 # 		"cheques.tasks.hourly"
 # 	],
@@ -164,7 +164,7 @@ app_license = "mit"
 # 	"monthly": [
 # 		"cheques.tasks.monthly"
 # 	],
-# }
+}
 
 # Testing
 # -------

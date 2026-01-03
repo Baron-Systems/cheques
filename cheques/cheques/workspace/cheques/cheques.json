@@ -1,0 +1,111 @@
+{
+ "charts": [],
+ "content": "[{\"id\":\"chqHdr1\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Dashboard</b></span>\",\"col\":12}},{\"id\":\"chqNC1\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Incoming Due Today\",\"col\":3}},{\"id\":\"chqNC2\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Incoming Overdue\",\"col\":3}},{\"id\":\"chqNC3\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Incoming Under Collection\",\"col\":3}},{\"id\":\"chqNC4\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Incoming Returned\",\"col\":3}},{\"id\":\"chqNC5\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Endorsed Active\",\"col\":3}},{\"id\":\"chqNC6\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Endorsed Returned\",\"col\":3}},{\"id\":\"chqNC7\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Outgoing Due\",\"col\":3}},{\"id\":\"chqSpacer\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"chqHdr2\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Shortcuts</b></span>\",\"col\":12}},{\"id\":\"chqSC1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Cheque Entry\",\"col\":3}},{\"id\":\"chqSC2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Cheque Operations\",\"col\":3}},{\"id\":\"chqSC3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Cheque Installment Plan\",\"col\":3}},{\"id\":\"chqSC4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Cheque Reports\",\"col\":3}},{\"id\":\"molGEMM8Kr\",\"type\":\"card\",\"data\":{\"card_name\":\"cheque\",\"col\":4}}]",
+ "creation": "2025-12-25 00:00:00",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "Cheques",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "cheque",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "cheque",
+   "link_count": 0,
+   "link_to": "Cheque",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cheque Settings",
+   "link_count": 0,
+   "link_to": "Cheque Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2025-12-25 18:55:36.538915",
+ "modified_by": "Administrator",
+ "module": "Cheques",
+ "name": "Cheques",
+ "number_cards": [
+  {
+   "label": "Incoming Due Today",
+   "number_card_name": "Incoming Due Today"
+  },
+  {
+   "label": "Incoming Overdue",
+   "number_card_name": "Incoming Overdue"
+  },
+  {
+   "label": "Incoming Under Collection",
+   "number_card_name": "Incoming Under Collection"
+  },
+  {
+   "label": "Incoming Returned",
+   "number_card_name": "Incoming Returned"
+  },
+  {
+   "label": "Endorsed Active",
+   "number_card_name": "Endorsed Active"
+  },
+  {
+   "label": "Endorsed Returned",
+   "number_card_name": "Endorsed Returned"
+  },
+  {
+   "label": "Outgoing Due",
+   "number_card_name": "Outgoing Due"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 10.0,
+ "shortcuts": [
+  {
+   "label": "Cheque Entry",
+   "link_to": "Cheque Entry",
+   "type": "DocType"
+  },
+  {
+   "label": "Cheque Operations",
+   "link_to": "Cheque Operations",
+   "type": "DocType"
+  },
+  {
+   "label": "Cheque Installment Plan",
+   "link_to": "Cheque Installment Plan",
+   "type": "DocType"
+  },
+  {
+   "label": "Cheque Reports",
+   "link_to": "Cheque Reports",
+   "report_ref_doctype": "Cheque",
+   "type": "Report"
+  }
+ ],
+ "title": "Cheques"
+}
